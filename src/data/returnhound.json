@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "service": "RETURN HOUND",
+    "serviceKo": "리턴 하운드",
+    "team": "Team LUCID",
+    "org": "HALLYM.UNIV",
+    "demoUrl": "https://seller-guard.vercel.app/"
+  },
+
+  "hero": {
+    "title": "사장님이 못 받은 돈을, AI가 찾아드립니다",
+    "slogan": "사장님, 쿠팡과 네이버가 덜 준 돈, 우리가 찾아올게요.",
+    "stats": [
+      { "value": "441,800원", "label": "파일 1개 → AI 4초 탐지" },
+      { "value": "87점",      "label": "부당환불 식별 (0~100 점수화)" },
+      { "value": "15%",       "label": "성공 수수료 · 가입비 0원" }
+    ]
+  },
+
+  "overview": {
+    "desc": "사장님이 매달 받지 못하는 돈을 AI가 자동 탐지하고 플랫폼에 클레임을 대신 제출하는 Web SaaS",
+    "features": [
+      {
+        "name": "AI 정산 누락 자동 분석",
+        "desc": "룰베이스+AI 하이브리드로 누락·부당환불·분실·과수수료를 1원 단위 탐지"
+      },
+      {
+        "name": "원클릭 자동 클레임 제출",
+        "desc": "플랫폼 양식 맞춤 환급 요청서 자동 생성, 증빙 자동 첨부"
+      },
+      {
+        "name": "AI 블랙컨슈머 패턴 식별",
+        "desc": "환불빈도·사유텍스트·반품사진·구매패턴 종합 분석 → 0~100점 점수화"
+      }
+    ]
+  },
+
+  "market": {
+    "headline": "국내 이커머스 거래액, 5년 만에 2배",
+    "charts": [
+      {
+        "title": "국내 이커머스 거래액 추이",
+        "unit": "조",
+        "type": "line",
+        "data": [
+          { "x": "2018", "y": 100 },
+          { "x": "2020", "y": 159 },
+          { "x": "2021", "y": 190 },
+          { "x": "2023", "y": 227 },
+          { "x": "2024", "y": 242 }
+        ],
+        "highlight": "2024"
+      },
+      {
+        "title": "국내 온라인 쇼핑 구매 경험률",
+        "unit": "%",
+        "type": "bar",
+        "data": [
+          { "x": "2023", "y": 87 },
+          { "x": "2024", "y": 89 },
+          { "x": "2025", "y": 91 }
+        ],
+        "highlight": "2025"
+      },
+      {
+        "title": "해외직구 경험률",
+        "unit": "%",
+        "type": "bar",
+        "data": [
+          { "x": "2023", "y": 15 },
+          { "x": "2024", "y": 27 },
+          { "x": "2025", "y": 31 }
+        ],
+        "highlight": "2025"
+      }
+    ],
+    "source": "통계청 KOSIS"
+  },
+
+  "problem": {
+    "headline": "그 시장 안에서 사장님은 매달 돈을 잃고 있다",
+    "points": [
+      "반품의 10.6%는 돈만 돌려받고 물건을 안 보내는 부당환불",
+      "플랫폼은 선환불·자동정산으로 굳어졌다",
+      "1인 판매자 혼자 데이터를 관리하는 데는 한계가 있다",
+      "국내에는 이걸 찾아주는 도구가 아직 없다"
+    ]
+  },
+
+  "painPoint": {
+    "headline": "정산 오류는 매일 발생하지만, 사장님은 모른다",
+    "subhead": "사장님은 왜 자신의 돈을 포기하는가",
+    "items": [
+      {
+        "value": "28%",
+        "color": "gold",
+        "label": "정산 통장 변경 시 매출 정지",
+        "caption": "하루에 수백 건 정산이 쌓이는데 엑셀 대조할 시간이 없다"
+      },
+      {
+        "value": "22%",
+        "color": "gold",
+        "label": "사업자번호 변경 시 플랫폼 정지",
+        "caption": "플랫폼은 누락된 돈을 먼저 안내할 이유가 없다"
+      },
+      {
+        "value": "3,180만원",
+        "color": "red",
+        "label": "부당환불 단일피해 1,683건",
+        "caption": "이의제기 하는 시간이 돌려받을 돈보다 크다"
+      }
+    ],
+    "source": "K-incorp 2024 (28%·22%)"
+  },
+
+  "solution": {
+    "headline": "AI 기반 정산 누락 자동 탐지 및 클레임 대행 서비스",
+    "flow": [
+      "정산 엑셀 업로드",
+      "AI 누락 탐지 (4초)",
+      "회수 가능 금액 환산",
+      "원클릭 클레임 제출",
+      "회수 완료"
+    ]
+  },
+
+  "productDemo": {
+    "screens": [
+      {
+        "id": "dashboard",
+        "title": "대시보드",
+        "desc": "누적 회수 현황 한눈에",
+        "highlight": "지금까지 174만원을 찾아드렸습니다"
+      },
+      {
+        "id": "upload",
+        "title": "정산 업로드 + AI 탐지",
+        "desc": "엑셀 업로드 → AI 4초 분석 → 회수 금액 환산",
+        "highlight": "441,800원",
+        "detection": [
+          { "type": "정산 누락",       "amount": "123,400원", "count": 2 },
+          { "type": "부당 환불",       "amount": "198,000원", "count": 2 },
+          { "type": "배송 분실 미보상", "amount": "35,800원",  "count": 1 }
+        ]
+      },
+      {
+        "id": "claims",
+        "title": "자동 클레임 생성",
+        "desc": "원클릭으로 플랫폼 양식 맞춤 제출"
+      },
+      {
+        "id": "progress",
+        "title": "회수 진행 대시보드",
+        "desc": "전체·진행·완료·거절 상태 추적"
+      },
+      {
+        "id": "blacklist",
+        "title": "AI 블랙컨슈머 리포트",
+        "desc": "부당환불 가능성 점수화 + 대응 가이드",
+        "highlight": "구매자A · 87점"
+      }
+    ]
+  },
+
+  "businessModel": {
+    "headline": "수익 구조",
+    "flow": {
+      "left":           "판매자",
+      "center":         "RETURN HOUND",
+      "right":          "플랫폼(쿠팡·네이버 스마트스토어)",
+      "toCenter":       "정산 엑셀 업로드",
+      "toPlatform":     "자동 클레임 제출",
+      "fromPlatform":   "환급 처리",
+      "toSeller":       "회수 금액 지급 (환급액의 85%)"
+    },
+    "fee": "성공 수수료 15%",
+    "streams": [
+      "성공 수수료 15%",
+      "블랙컨슈머 DB 데이터 라이선스"
+    ],
+    "note": "가입비 0원 · 구독료 0원 · 회수 성공 시에만 수수료"
+  },
+
+  "competition": {
+    "headline": "국내에 이걸 하는 서비스가 없다",
+    "columns": ["리턴 하운드", "사방넷", "플레이오토", "알밤", "엑셀 수기"],
+    "rows": [
+      { "feature": "정산 누락 자동 탐지", "values": ["O", "X", "X", "X", "△"] },
+      { "feature": "부당 환불 식별 패턴", "values": ["O", "X", "X", "X", "X"] },
+      { "feature": "자동 클레임 제출",   "values": ["O", "X", "X", "X", "X"] },
+      { "feature": "블랙 컨슈머 DB",     "values": ["O", "X", "X", "X", "X"] },
+      { "feature": "가입비",            "values": ["무료", "유료", "유료", "무료", "무료"] }
+    ],
+    "references": [
+      {
+        "name": "Getida (미국)",
+        "desc": "아마존 셀러 환급, 누적 4억 달러 회수, 수수료 25%"
+      },
+      {
+        "name": "삼쩜삼 (국내)",
+        "desc": "세금 환급, 누적 가입 1,800만, 수수료 10~22%"
+      }
+    ]
+  },
+
+  "asIsToBe": {
+    "headline": "리턴 하운드가 바꾸는 것",
+    "pairs": [
+      {
+        "asIs": "판매자가 매주 정산 엑셀 수동 다운로드",
+        "toBe": "판매자가 정산 엑셀 1회 업로드"
+      },
+      {
+        "asIs": "수백 줄 엑셀을 눈으로 대조",
+        "toBe": "AI가 4초 만에 누락·부당환불·분실 자동 탐지"
+      },
+      {
+        "asIs": "누락 발견해도 고객센터에 직접 전화·메일",
+        "toBe": "원클릭으로 플랫폼 양식 맞춤 클레임 자동 제출"
+      },
+      {
+        "asIs": "대부분 '이의제기 시간이 더 아깝다'며 포기",
+        "toBe": "회수 완료"
+      }
+    ]
+  },
+
+  "revenueSim": {
+    "headline": "수익 시뮬레이션",
+    "rows": [
+      { "year": "Y1", "sellers": "1,000명",  "revenue": "2.7억" },
+      { "year": "Y2", "sellers": "1만명",    "revenue": "27억" },
+      { "year": "Y3", "sellers": "5만명",    "revenue": "135억", "highlight": true },
+      { "year": "Y5", "sellers": "20만명",   "revenue": "648억" }
+    ],
+    "unit": {
+      "LTV":   "54만원",
+      "CAC":   "1.5만원",
+      "ratio": "36배",
+      "bep":   "셀러 350명 (Y1 6개월)"
+    }
+  },
+
+  "team": {
+    "org": "HALLYM.UNIV",
+    "members": [
+      { "name": "주현호", "role": "CEO · Product",    "desc": "UX 설계 + 개발 + 사업전략",   "lead": true },
+      { "name": "한수빈", "role": "COO · Strategy",   "desc": "운영기획 + 셀러 리서치",      "lead": true },
+      { "name": "윤현아", "role": "CPO · Design",     "desc": "UI/UX 아트 디렉션" },
+      { "name": "임지우", "role": "CMO · Brand",      "desc": "브랜드 + 마케팅" },
+      { "name": "여동규", "role": "CTO · Dev",        "desc": "프론트엔드 + AI 연동" },
+      { "name": "김지연", "role": "Visual · Motion",  "desc": "시각화 + 시연영상" }
+    ]
+  },
+
+  "vision": {
+    "logoTagline": "정산 검수는 자동으로, 손실 회수는 확실하게",
+    "statement": "삼쩜삼이 세금을 돌려줬다면, 리턴 하운드는 사장님 정산금을 돌려줍니다."
+  }
+}
