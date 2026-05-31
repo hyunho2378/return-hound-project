@@ -29,7 +29,7 @@ export default function ProjectOverview() {
         style={{
           background: color.bg,
           fontFamily: font.family,
-          padding: `${layout.sectionY} clamp(20px,5vw,80px)`,
+          padding: `${layout.sectionY} ${layout.gut}`,
         }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
@@ -108,6 +108,7 @@ function FeatureCard({ feature, Icon, visible, delay }) {
       <p style={{
         color: color.textSub,
         fontSize: 15,
+        fontWeight: 500,
         lineHeight: 1.65,
         margin: 0,
         fontFamily: font.family,

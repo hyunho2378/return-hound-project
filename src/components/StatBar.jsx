@@ -36,6 +36,7 @@ function StatItem({ stat }) {
       <div style={{
         color: color.textSub,
         fontSize: 14,
+        fontWeight: 500,
         fontFamily: font.family,
         lineHeight: 1.5,
       }}>

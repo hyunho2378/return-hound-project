@@ -21,7 +21,7 @@ export default function RevenueSim() {
   return (
     <section
       id="revenue"
-      style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} clamp(20px,5vw,80px)` }}
+      style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} ${layout.gut}` }}
     >
       <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
         {/* 헤더 */}
@@ -62,8 +62,9 @@ export default function RevenueSim() {
                     {row.year}
                   </span>
                   <span style={{
-                    color: color.textMuted,
+                    color: color.textSub,
                     fontSize: 12,
+                    fontWeight: 500,
                     fontFamily: font.family,
                     minWidth: 56,
                   }}>
@@ -117,18 +118,18 @@ export default function RevenueSim() {
                   background: isHighlight ? color.brandSoft : color.card,
                   border: `1px solid ${isHighlight ? color.brand : color.border}`,
                   borderRadius: 12,
-                  padding: '18px 20px',
+                  padding: '12px 16px',
                   textAlign: 'center',
                 }}
               >
                 <span style={{
                   display: 'block',
-                  color: color.textMuted,
+                  color: color.textSub,
                   fontSize: 10,
                   fontWeight: 700,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  marginBottom: 10,
+                  marginBottom: 8,
                   fontFamily: font.family,
                 }}>
                   {UNIT_LABELS[key] ?? key}

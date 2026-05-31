@@ -15,7 +15,7 @@ export default function Vision() {
   return (
     <section
       id="vision"
-      style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} clamp(20px,5vw,80px)` }}
+      style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} ${layout.gut}` }}
     >
       <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
         <div
@@ -53,6 +53,7 @@ export default function Vision() {
           <p style={{
             color: color.textSub,
             fontSize: 'clamp(14px, 1.8vw, 18px)',
+            fontWeight: 600,
             lineHeight: 1.8,
             margin: 0,
             fontFamily: font.family,
@@ -66,7 +67,7 @@ export default function Vision() {
 
           {/* 크레딧 */}
           <p style={{
-            color: color.textMuted,
+            color: color.textSub,
             fontSize: 12,
             fontWeight: 600,
             letterSpacing: '0.07em',

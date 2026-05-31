@@ -24,8 +24,8 @@ export default function LineChart({ data, unit, highlight }) {
           const isHL = String(data[i].x) === String(highlight);
           const r = isHL ? 8 : 4;
           ctx.save();
-          ctx.fillStyle = isHL ? '#FFFFFF' : color.textSub;
-          ctx.font = `${isHL ? 700 : 400} 12px ${font.family}`;
+          ctx.fillStyle = isHL ? '#FFFFFF' : color.text;
+          ctx.font = `${isHL ? 800 : 600} 12px ${font.family}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
           ctx.fillText(`${val}${unit}`, point.x, point.y - r - 4);
@@ -80,7 +80,7 @@ export default function LineChart({ data, unit, highlight }) {
   }, [data, unit, highlight]);
 
   return (
-    <div style={{ position: 'relative', height: 240, background: color.bg }}>
+    <div style={{ position: 'relative', height: 220, background: 'transparent' }}>
       <canvas ref={canvasRef} />
     </div>
   );

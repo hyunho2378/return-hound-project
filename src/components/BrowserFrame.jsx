@@ -45,9 +45,9 @@ export default function BrowserFrame({ children, title }) {
           margin: '0 8px',
         }}>
           <span style={{
-            color: color.textMuted,
+            color: color.textSub,
             fontSize: 11,
-            fontWeight: 400,
+            fontWeight: 500,
             letterSpacing: '0.01em',
           }}>
             {title ?? 'seller-guard.vercel.app'}

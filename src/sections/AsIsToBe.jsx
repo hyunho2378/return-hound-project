@@ -15,7 +15,7 @@ export default function AsIsToBe() {
         .rh-asis-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 32px 40px;
+          gap: 24px 32px;
         }
         @media (max-width: 768px) {
           .rh-asis-grid { grid-template-columns: 1fr; }
@@ -23,7 +23,7 @@ export default function AsIsToBe() {
       `}</style>
       <section
         id="asis"
-        style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} clamp(20px,5vw,80px)` }}
+        style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} ${layout.gut}` }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
           {/* 헤더 */}
@@ -64,7 +64,7 @@ export default function AsIsToBe() {
                 }}>
                   <span style={{
                     display: 'block',
-                    color: color.textMuted,
+                    color: color.textSub,
                     fontSize: 10,
                     fontWeight: 700,
                     letterSpacing: '0.1em',
@@ -77,6 +77,7 @@ export default function AsIsToBe() {
                   <p style={{
                     color: color.textSub,
                     fontSize: 15,
+                    fontWeight: 500,
                     lineHeight: 1.6,
                     margin: 0,
                     fontFamily: font.family,

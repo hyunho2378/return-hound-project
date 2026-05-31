@@ -37,7 +37,7 @@ export default function PainPoint() {
         style={{
           background: color.bg,
           fontFamily: font.family,
-          padding: `${layout.sectionY} clamp(20px, 5vw, 80px)`,
+          padding: `${layout.sectionY} ${layout.gut}`,
         }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
@@ -62,6 +62,7 @@ export default function PainPoint() {
               fontWeight: 700,
               lineHeight: 1.5,
               fontFamily: font.family,
+              wordBreak: 'keep-all',
               margin: '0 0 56px',
               opacity: headerVisible ? 1 : 0,
               transition: 'opacity 0.6s ease-out 100ms',
@@ -130,6 +131,7 @@ export default function PainPoint() {
                     <p style={{
                       color: color.textSub,
                       fontSize: 14,
+                      fontWeight: 500,
                       lineHeight: 1.6,
                       textAlign: 'center',
                       fontFamily: font.family,
@@ -151,8 +153,9 @@ export default function PainPoint() {
 
           {/* 출처 */}
           <p style={{
-            color: color.textMuted,
+            color: color.textSub,
             fontSize: 12,
+            fontWeight: 500,
             margin: '32px 0 0',
             textAlign: 'right',
             fontFamily: font.family,

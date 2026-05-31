@@ -11,10 +11,10 @@ export default function QuoteCard({ text, sub }) {
     }}>
       <p style={{
         color: color.text,
-        fontSize: 18,
+        fontSize: 'clamp(15px,1.3vw,19px)',
         lineHeight: 1.7,
         margin: sub ? '0 0 10px' : 0,
-        fontWeight: 400,
+        fontWeight: 600,
       }}>
         {text}
       </p>

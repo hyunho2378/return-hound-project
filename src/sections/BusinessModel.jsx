@@ -20,7 +20,7 @@ export default function BusinessModel() {
       `}</style>
       <section
         id="business"
-        style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} clamp(20px,5vw,80px)` }}
+        style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} ${layout.gut}` }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
           {/* 헤더 */}
@@ -30,7 +30,7 @@ export default function BusinessModel() {
               opacity: headerVisible ? 1 : 0,
               transform: headerVisible ? 'none' : 'translateY(20px)',
               transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
-              marginBottom: 56,
+              marginBottom: 40,
             }}
           >
             <SectionHeader label="BUSINESS MODEL" headline={businessModel.headline} />
@@ -48,7 +48,7 @@ export default function BusinessModel() {
           >
             <div className="rh-bm-diagram">
               {/* 판매자 */}
-              <BmNode label={flow.left} bg="#FFFFFF" textColor="#141416" size={128} />
+              <BmNode label={flow.left} bg={color.text} textColor={color.bg} size={128} />
 
               {/* 좌 연결 */}
               <BmConnector
@@ -83,7 +83,7 @@ export default function BusinessModel() {
               />
 
               {/* 플랫폼 */}
-              <BmNode label={flow.right} bg={color.elevated} textColor={color.textSub} size={128} />
+              <BmNode label={flow.right} bg={color.elevated} textColor={color.text} size={128} />
             </div>
           </div>
 
@@ -117,6 +117,7 @@ export default function BusinessModel() {
             <p style={{
               color: color.textSub,
               fontSize: 13,
+              fontWeight: 500,
               margin: 0,
               fontFamily: font.family,
               textAlign: 'center',
@@ -132,7 +133,7 @@ export default function BusinessModel() {
                     background: color.card,
                     border: `1px solid ${i === 0 ? color.brand : color.border}`,
                     borderRadius: 12,
-                    padding: '12px 24px',
+                    padding: '10px 18px',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,
@@ -190,21 +191,21 @@ function BmNode({ label, bg, textColor, size }) {
 function BmConnector({ forward, backward }) {
   return (
     <div style={{ flex: 1, minWidth: 48, display: 'flex', flexDirection: 'column', gap: 10, padding: '0 4px' }}>
-      {/* 위: forward (→) */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-        <div style={{ flex: 1, borderTop: `1px dashed ${color.border}` }} />
-        <span style={{ color: color.textSub, fontSize: 10, whiteSpace: 'nowrap', fontFamily: font.family, textAlign: 'center', maxWidth: 100 }}>
+      {/* 위: forward (→) — label 출발점, 화살표 도착점 */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <span style={{ color: color.textSub, fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap', fontFamily: font.family, flexShrink: 0 }}>
           {forward}
         </span>
-        <span style={{ color: color.brand, fontSize: 14, lineHeight: 1 }}>›</span>
+        <div style={{ flex: 1, borderTop: `1px dashed ${color.border}` }} />
+        <span style={{ color: color.brand, fontSize: 14, lineHeight: 1, flexShrink: 0 }}>›</span>
       </div>
-      {/* 아래: backward (←) */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-        <span style={{ color: color.brand, fontSize: 14, lineHeight: 1 }}>‹</span>
-        <span style={{ color: color.textSub, fontSize: 10, whiteSpace: 'nowrap', fontFamily: font.family, textAlign: 'center', maxWidth: 100 }}>
+      {/* 아래: backward (←) — 화살표 출발점, label 도착점 */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <span style={{ color: color.brand, fontSize: 14, lineHeight: 1, flexShrink: 0 }}>‹</span>
+        <div style={{ flex: 1, borderTop: `1px dashed ${color.border}` }} />
+        <span style={{ color: color.textSub, fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap', fontFamily: font.family, flexShrink: 0 }}>
           {backward}
         </span>
-        <div style={{ flex: 1, borderTop: `1px dashed ${color.border}` }} />
       </div>
     </div>
   );

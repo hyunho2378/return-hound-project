@@ -28,7 +28,7 @@ export default function Market() {
         style={{
           background: color.bg,
           fontFamily: font.family,
-          padding: `${layout.sectionY} clamp(20px, 5vw, 80px)`,
+          padding: `${layout.sectionY} ${layout.gut}`,
         }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
@@ -62,9 +62,9 @@ export default function Market() {
                 }}
               >
                 <p style={{
-                  color: color.textSub,
+                  color: color.text,
                   fontSize: 13,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   letterSpacing: '0.05em',
                   textTransform: 'uppercase',
                   margin: 0,
@@ -80,8 +80,9 @@ export default function Market() {
                 )}
 
                 <p style={{
-                  color: color.textMuted,
+                  color: color.textSub,
                   fontSize: 12,
+                  fontWeight: 500,
                   margin: 0,
                   textAlign: 'right',
                   fontFamily: font.family,

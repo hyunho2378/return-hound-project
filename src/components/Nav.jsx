@@ -13,6 +13,12 @@ const DEMO_URL = 'https://seller-guard.vercel.app/';
 
 export default function Nav() {
   return (
+    <>
+      <style>{`
+        @media (max-width: 640px) {
+          .rh-nav-links { display: none !important; }
+        }
+      `}</style>
     <nav
       style={{
         position: 'sticky',
@@ -29,8 +35,8 @@ export default function Nav() {
         style={{
           maxWidth: layout.container,
           margin: '0 auto',
-          padding: '0 clamp(20px,5vw,80px)',
-          height: 60,
+          padding: '0 clamp(40px,5vw,80px)',
+          height: 64,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -50,6 +56,7 @@ export default function Nav() {
         </a>
 
         <ul
+          className="rh-nav-links"
           style={{
             display: 'flex',
             gap: 'clamp(16px,2.5vw,36px)',
@@ -104,5 +111,6 @@ export default function Nav() {
         </a>
       </div>
     </nav>
+    </>
   );
 }

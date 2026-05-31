@@ -23,8 +23,8 @@ export default function BarChart({ data, unit, highlight }) {
           const val = data[i].y;
           const isHL = String(data[i].x) === String(highlight);
           ctx.save();
-          ctx.fillStyle = isHL ? '#FFFFFF' : color.textSub;
-          ctx.font = `${isHL ? 700 : 500} 12px ${font.family}`;
+          ctx.fillStyle = isHL ? '#FFFFFF' : color.text;
+          ctx.font = `${isHL ? 800 : 600} 12px ${font.family}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
           ctx.fillText(`${val}${unit}`, bar.x, bar.y - 4);
@@ -75,7 +75,7 @@ export default function BarChart({ data, unit, highlight }) {
   }, [data, unit, highlight]);
 
   return (
-    <div style={{ position: 'relative', height: 240, background: color.bg }}>
+    <div style={{ position: 'relative', height: 220, background: 'transparent' }}>
       <canvas ref={canvasRef} />
     </div>
   );

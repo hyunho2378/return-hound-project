@@ -11,7 +11,7 @@ function cellStyle(val, isRHCol) {
   const isGold = GOLD_VALS.has(val);
   return {
     color:      isGold ? color.brand : color.chartInactive,
-    fontWeight: isGold ? 700 : 400,
+    fontWeight: isGold ? 700 : 500,
     fontSize:   14,
     fontFamily: font.family,
     textAlign:  'center',
@@ -37,7 +37,7 @@ export default function Competition() {
       `}</style>
       <section
         id="competition"
-        style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} clamp(20px,5vw,80px)` }}
+        style={{ background: color.bg, fontFamily: font.family, padding: `${layout.sectionY} ${layout.gut}` }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
           {/* 헤더 */}
@@ -71,7 +71,7 @@ export default function Competition() {
                   <th style={{
                     background: color.elevated,
                     color: color.textSub,
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: 700,
                     letterSpacing: '0.05em',
                     textTransform: 'uppercase',
@@ -105,6 +105,7 @@ export default function Competition() {
                     <td style={{
                       color: color.text,
                       fontSize: 14,
+                      fontWeight: 500,
                       fontFamily: font.family,
                       background: 'transparent',
                       borderColor: color.border,
@@ -161,6 +162,7 @@ export default function Competition() {
                 <p style={{
                   color: color.textSub,
                   fontSize: 13,
+                  fontWeight: 500,
                   lineHeight: 1.6,
                   margin: 0,
                   fontFamily: font.family,

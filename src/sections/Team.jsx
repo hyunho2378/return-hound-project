@@ -41,8 +41,9 @@ function OrgNode({ member, isLead }) {
         {member.role}
       </p>
       <p style={{
-        color: color.textMuted,
+        color: color.textSub,
         fontSize: 11,
+        fontWeight: 500,
         margin: 0,
         fontFamily: font.family,
         lineHeight: 1.4,
@@ -66,8 +67,8 @@ export default function Team() {
     <>
       <style>{`
         .rh-team-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .rh-team-chart { display: flex; flex-direction: column; align-items: center; min-width: 460px; }
-        .rh-team-branch { position: relative; width: 460px; height: 36px; flex-shrink: 0; }
+        .rh-team-chart { display: flex; flex-direction: column; align-items: center; min-width: 452px; }
+        .rh-team-branch { position: relative; width: 452px; height: 36px; flex-shrink: 0; }
         .rh-team-row3 { display: flex; gap: 22px; align-items: flex-start; }
       `}</style>
       <section
@@ -75,7 +76,7 @@ export default function Team() {
         style={{
           background: color.bg,
           fontFamily: font.family,
-          padding: `${layout.sectionY} clamp(20px,5vw,80px)`,
+          padding: `${layout.sectionY} ${layout.gut}`,
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -111,7 +112,7 @@ export default function Team() {
             }}
           >
             <SectionHeader label="TEAM" headline="Team LUCID" />
-            <p style={{ color: color.textMuted, fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', margin: '12px 0 0', fontFamily: font.family }}>
+            <p style={{ color: color.textSub, fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', margin: '12px 0 0', fontFamily: font.family }}>
               {team.org}
             </p>
           </div>

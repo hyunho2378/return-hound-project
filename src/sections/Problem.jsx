@@ -15,7 +15,7 @@ export default function Problem() {
       style={{
         background: color.bg,
         fontFamily: font.family,
-        padding: `${layout.sectionY} clamp(20px, 5vw, 80px)`,
+        padding: `${layout.sectionY} ${layout.gut}`,
       }}
     >
       <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
@@ -33,7 +33,7 @@ export default function Problem() {
 
         <div
           ref={listRef}
-          style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 800 }}
+          style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 800, overflowWrap: 'break-word' }}
         >
           {problem.points.map((point, i) => (
             <div
@@ -60,7 +60,8 @@ export default function Problem() {
                 fontSize: 17,
                 lineHeight: 1.65,
                 fontFamily: font.family,
-                fontWeight: 400,
+                fontWeight: 500,
+                wordBreak: 'keep-all',
                 margin: 0,
                 padding: '20px 24px',
               }}>

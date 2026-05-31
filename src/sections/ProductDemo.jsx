@@ -20,7 +20,7 @@ export default function ProductDemo() {
         }
         .rh-demo-row.odd { flex-direction: row-reverse; }
         .rh-demo-text { flex: 0 0 320px; }
-        .rh-demo-frame { flex: 1; min-width: 0; }
+        .rh-demo-frame { flex: 1; min-width: 0; max-width: 680px; }
         @media (max-width: 900px) {
           .rh-demo-row, .rh-demo-row.odd { flex-direction: column; }
           .rh-demo-text { flex: none; width: 100%; }
@@ -32,7 +32,7 @@ export default function ProductDemo() {
         style={{
           background: color.bg,
           fontFamily: font.family,
-          padding: `${layout.sectionY} clamp(20px, 5vw, 80px)`,
+          padding: `${layout.sectionY} ${layout.gut}`,
         }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
@@ -42,13 +42,13 @@ export default function ProductDemo() {
               opacity: headerVisible ? 1 : 0,
               transform: headerVisible ? 'none' : 'translateY(20px)',
               transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
-              marginBottom: 72,
+              marginBottom: 56,
             }}
           >
             <SectionHeader label="PRODUCT" headline="앱 MVP 5화면" />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 96 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 56 }}>
             {productDemo.screens.map((screen, i) => (
               <ScreenItem key={screen.id} screen={screen} index={i} />
             ))}
@@ -78,7 +78,7 @@ function ScreenItem({ screen, index }) {
           <span style={{
             color: color.brand,
             fontSize: 12,
-            fontWeight: 700,
+            fontWeight: 800,
             letterSpacing: '0.1em',
             fontFamily: font.family,
           }}>
@@ -97,6 +97,7 @@ function ScreenItem({ screen, index }) {
           <p style={{
             color: color.textSub,
             fontSize: 15,
+            fontWeight: 500,
             lineHeight: 1.7,
             margin: '0 0 20px',
             fontFamily: font.family,
@@ -162,7 +163,7 @@ function MockHeader({ title }) {
       gap: 8,
     }}>
       <div style={{ width: 6, height: 6, borderRadius: '50%', background: color.brand }} />
-      <span style={{ color: color.textSub, fontSize: 12, fontFamily: font.family, fontWeight: 600 }}>
+      <span style={{ color: color.textSub, fontSize: 12, fontFamily: font.family, fontWeight: 600, letterSpacing: '0.02em' }}>
         {title}
       </span>
     </div>
@@ -174,7 +175,7 @@ function DashboardMock({ screen }) {
   return (
     // TODO: 실제 대시보드 스크린샷으로 교체
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: color.elevated }}>
-      <MockHeader title="Return Hound — 대시보드" />
+      <MockHeader title="Return Hound · 대시보드" />
       <div style={{ flex: 1, padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <p style={{ color: color.textSub, fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', margin: 0, fontFamily: font.family }}>
           누적 회수 금액
@@ -188,7 +189,7 @@ function DashboardMock({ screen }) {
         <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
           {[{ l: '이번 달', v: '441,800원' }, { l: '회수 건수', v: '12건' }, { l: '성공률', v: '94%' }].map(item => (
             <div key={item.l} style={{ flex: 1, background: color.card, borderRadius: 8, padding: '10px 12px', border: `1px solid ${color.border}` }}>
-              <p style={{ color: color.textMuted, fontSize: 10, margin: '0 0 4px', fontFamily: font.family }}>{item.l}</p>
+              <p style={{ color: color.textSub, fontSize: 10, margin: '0 0 4px', fontFamily: font.family }}>{item.l}</p>
               <p style={{ color: color.text, fontSize: 15, fontWeight: 700, margin: 0, fontFamily: font.family }}>{item.v}</p>
             </div>
           ))}
@@ -217,7 +218,7 @@ function UploadMock({ screen }) {
           <div key={d.type} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px', background: color.card, borderRadius: 8, border: `1px solid ${color.border}` }}>
             <div>
               <span style={{ color: color.text, fontSize: 13, fontWeight: 600, fontFamily: font.family }}>{d.type}</span>
-              <span style={{ color: color.textMuted, fontSize: 11, marginLeft: 6, fontFamily: font.family }}>{d.count}건</span>
+              <span style={{ color: color.textSub, fontSize: 11, marginLeft: 6, fontFamily: font.family }}>{d.count}건</span>
             </div>
             <span style={{ color: color.brand, fontSize: 14, fontWeight: 700, fontFamily: font.family }}>{d.amount}</span>
           </div>
@@ -240,12 +241,12 @@ function ClaimsMock({ screen }) {
   return (
     // TODO: 실제 클레임 생성 스크린샷으로 교체
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: color.elevated }}>
-      <MockHeader title="자동 클레임 생성 — 3건" />
+      <MockHeader title="자동 클레임 생성 · 3건" />
       <div style={{ flex: 1, padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
         {CLAIMS.map((c) => (
           <div key={c.type} style={{ background: color.card, borderRadius: 8, padding: '10px 14px', border: `1px solid ${color.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <span style={{ color: color.textMuted, fontSize: 10, fontWeight: 700, letterSpacing: '0.04em', fontFamily: font.family }}>{c.platform.toUpperCase()}</span>
+              <span style={{ color: color.textSub, fontSize: 10, fontWeight: 700, letterSpacing: '0.04em', fontFamily: font.family }}>{c.platform.toUpperCase()}</span>
               <span style={{ color: color.text, fontSize: 13, fontWeight: 600, fontFamily: font.family }}>{c.type}</span>
               <span style={{ color: color.brand, fontSize: 13, fontFamily: font.family }}>{c.amount}</span>
             </div>
@@ -293,7 +294,7 @@ function ProgressMock({ screen }) {
           <div style={{ width: '40%', background: color.ok }} />
           <div style={{ width: '20%', background: color.danger }} />
         </div>
-        <p style={{ color: color.textMuted, fontSize: 11, margin: 0, fontFamily: font.family }}>
+        <p style={{ color: color.textSub, fontSize: 11, margin: 0, fontFamily: font.family }}>
           완료율 40% · 진행 중 2건
         </p>
       </div>
@@ -319,7 +320,7 @@ function BlacklistMock({ screen, visible }) {
             <p style={{ color: color.danger, fontSize: 28, fontWeight: 800, margin: 0, lineHeight: 1, fontFamily: font.family }}>
               {count}
             </p>
-            <p style={{ color: color.textMuted, fontSize: 11, margin: 0, fontFamily: font.family }}>/ 100점</p>
+            <p style={{ color: color.textSub, fontSize: 11, margin: 0, fontFamily: font.family }}>/ 100점</p>
           </div>
         </div>
 
@@ -335,7 +336,7 @@ function BlacklistMock({ screen, visible }) {
             }} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
-            <span style={{ color: color.textMuted, fontSize: 10, fontFamily: font.family }}>낮음</span>
+            <span style={{ color: color.textSub, fontSize: 10, fontFamily: font.family }}>낮음</span>
             <span style={{ color: color.danger, fontSize: 10, fontWeight: 700, fontFamily: font.family }}>고위험</span>
           </div>
         </div>
@@ -366,7 +367,7 @@ function DefaultMock({ screen }) {
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: color.elevated }}>
       <MockHeader title={screen.title} />
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <p style={{ color: color.textMuted, fontSize: 13, fontFamily: font.family }}>
+        <p style={{ color: color.textSub, fontSize: 13, fontFamily: font.family }}>
           {/* TODO: 실제 스크린샷으로 교체 */}
           {screen.title} 목업
         </p>

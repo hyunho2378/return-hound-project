@@ -36,7 +36,7 @@ export default function Solution() {
         style={{
           background: color.bg,
           fontFamily: font.family,
-          padding: `${layout.sectionY} clamp(20px, 5vw, 80px)`,
+          padding: `${layout.sectionY} ${layout.gut}`,
         }}
       >
         <div style={{ maxWidth: layout.container, margin: '0 auto' }}>
@@ -60,7 +60,7 @@ export default function Solution() {
               opacity: flowVisible ? 1 : 0,
               transform: flowVisible ? 'none' : 'translateY(16px)',
               transition: 'opacity 0.6s ease-out, transform 0.6s ease-out',
-              marginBottom: 64,
+              marginBottom: 48,
             }}
           >
             <div className="rh-sol-flow">
@@ -85,9 +85,10 @@ export default function Solution() {
                       <span style={{
                         display: 'block',
                         color: isLast ? color.bg : color.brand,
-                        fontSize: 10,
-                        fontWeight: 700,
+                        fontSize: 11,
+                        fontWeight: 800,
                         letterSpacing: '0.06em',
+                        lineHeight: 1.4,
                         marginBottom: 4,
                       }}>
                         STEP {i + 1}
@@ -155,7 +156,9 @@ export default function Solution() {
                   <p style={{
                     color: color.textSub,
                     fontSize: 15,
+                    fontWeight: 500,
                     lineHeight: 1.7,
+                    overflowWrap: 'break-word',
                     margin: 0,
                     fontFamily: font.family,
                   }}>
