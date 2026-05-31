@@ -1,28 +1,8 @@
 import { color, font } from '../tokens/web.js';
-import { useCountUp } from '../lib/useCountUp.js';
-
-function parseStatValue(value) {
-  const match = value.match(/^([\d,]+)(.*)$/);
-  if (!match) return { numeric: null, suffix: '', raw: value };
-  const suffix = match[2];
-  if (suffix === '%') return { numeric: null, suffix: '', raw: value };
-  return {
-    numeric: parseInt(match[1].replace(/,/g, ''), 10),
-    suffix,
-    raw: value,
-  };
-}
 
 function StatItem({ stat }) {
-  const parsed = parseStatValue(stat.value);
-  const [ref, count] = useCountUp(parsed.numeric ?? 0);
-
-  const displayValue = parsed.numeric != null
-    ? `${count.toLocaleString('ko-KR')}${parsed.suffix}`
-    : parsed.raw;
-
   return (
-    <div ref={ref} style={{ flex: 1, minWidth: 160, textAlign: 'center' }}>
+    <div style={{ flex: '1 1 auto', textAlign: 'center', padding: '0 8px' }}>
       <div style={{
         color: color.brand,
         fontWeight: 800,
@@ -30,8 +10,9 @@ function StatItem({ stat }) {
         fontFamily: font.family,
         lineHeight: 1.1,
         marginBottom: 8,
+        whiteSpace: 'nowrap',
       }}>
-        {displayValue}
+        {stat.value}
       </div>
       <div style={{
         color: color.textSub,
@@ -39,6 +20,7 @@ function StatItem({ stat }) {
         fontWeight: 500,
         fontFamily: font.family,
         lineHeight: 1.5,
+        whiteSpace: 'nowrap',
       }}>
         {stat.label}
       </div>
@@ -51,7 +33,7 @@ export default function StatBar({ stats }) {
     <>
       <style>{`
         .rh-stat-bar { display: flex; flex-direction: row; align-items: flex-start; }
-        .rh-stat-sep { width: 1px; height: auto; align-self: stretch; background: ${color.border}; margin: 0 32px; flex-shrink: 0; }
+        .rh-stat-sep { width: 1px; height: auto; align-self: stretch; background: ${color.border}; margin: 0 clamp(24px,3vw,48px); flex-shrink: 0; }
         @media (max-width: 640px) {
           .rh-stat-bar { flex-direction: column; align-items: stretch; }
           .rh-stat-sep { width: auto; height: 1px; margin: 20px 0; }

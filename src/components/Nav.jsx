@@ -29,13 +29,13 @@ export default function Nav() {
         WebkitBackdropFilter: 'blur(12px)',
         borderBottom: `1px solid ${color.border}`,
         fontFamily: font.family,
+        padding: `0 ${layout.gut}`,
       }}
     >
       <div
         style={{
           maxWidth: layout.container,
           margin: '0 auto',
-          padding: '0 clamp(40px,5vw,80px)',
           height: 64,
           display: 'flex',
           alignItems: 'center',
