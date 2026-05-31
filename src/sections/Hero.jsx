@@ -1,6 +1,5 @@
 import { color, font, layout } from '../tokens/web.js';
 import { useParallax } from '../lib/useParallax.js';
-import Logo from '../components/Logo.jsx';
 import StatBar from '../components/StatBar.jsx';
 import rh from '../data/returnhound.json';
 
@@ -23,15 +22,6 @@ export default function Hero() {
         overflow: 'hidden',
       }}
     >
-      {/* 상단 좌측 로고 */}
-      <div style={{
-        position: 'absolute',
-        top: 32,
-        left: 'clamp(40px, 5vw, 80px)',
-      }}>
-        <Logo color="gold" width={44} />
-      </div>
-
       {/* 중앙 콘텐츠 */}
       <div style={{
         width: '100%',
